@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تفويض الحساب — Tabwab3dein Publisher</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;max-width:720px;margin:0 auto;padding:36px 20px 60px;line-height:1.8;color:#1b1b1b;background:#fff}
+ h1{font-size:22px;margin:0 0 8px}
+ .sub{color:#666;font-size:15px;margin-bottom:22px}
+ #code{display:block;padding:14px 16px;background:#f4f4f4;border:1px solid #ddd;border-radius:8px;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:14px;direction:ltr;text-align:left;min-height:24px}
+ #msg{margin-top:18px;font-size:15px}
+ .err{color:#b3261e}
+ .ok{color:#0a6b2d}
+ .en{direction:ltr;text-align:left;border-top:1px solid #e5e5e5;margin-top:32px;padding-top:16px;font-size:14px;color:#333}
+</style>
+</head>
+<body>
+<h1>تفويض الحساب</h1>
+<p class="sub">الصفحة دي بتستقبل كود التفويض من تيك توك بعد ما صاحب القناة يوافق.</p>
+<p><strong>كود التفويض:</strong></p>
+<code id="code">—</code>
+<p id="msg"></p>
+<div class="en">
+<p>This page receives the TikTok authorization code after the channel owner approves access. The code is shown below so it can be exchanged for an access token.</p>
+</div>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var code = p.get('code');
+  var err = p.get('error') || p.get('error_description');
+  var codeEl = document.getElementById('code');
+  var msg = document.getElementById('msg');
+  if (code) {
+    codeEl.textContent = code;
+    msg.className = 'ok';
+    msg.textContent = 'Authorization code received. Copy it and continue.';
+  } else if (err) {
+    codeEl.textContent = '—';
+    msg.className = 'err';
+    msg.textContent = 'Authorization was not completed: ' + err;
+  } else {
+    codeEl.textContent = '—';
+    msg.textContent = 'No authorization code in this URL yet. Open this page through the TikTok login flow.';
+  }
+})();
+</script>
+</body>
+</html>
